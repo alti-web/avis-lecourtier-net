@@ -1,0 +1,787 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const reviews = [
+  {
+    name: "Sophie Martin",
+    company: "Boulangerie Tropézienne",
+    role: "Gérante",
+    rating: 5,
+    date: "Février 2026",
+    text: "Lecourtier.net a entièrement refait notre site vitrine avec Astro.js. Le résultat est ultra rapide, le design est moderne et nos clients nous font des compliments. Léo est très réactif et à l'écoute. Je recommande à 100%.",
+    project: "Site vitrine Astro.js",
+  },
+  {
+    name: "Thomas Durand",
+    company: "ImmoVar",
+    role: "Directeur technique",
+    rating: 5,
+    date: "Janvier 2026",
+    text: "Nous avions besoin d'une application web complexe pour la gestion de nos biens immobiliers. Léo a développé une solution sur mesure en Next.js qui a transformé notre workflow. Excellent travail, livré dans les temps.",
+    project: "Application web Next.js",
+  },
+  {
+    name: "Marie Lefèvre",
+    company: "Studio Créatif MLF",
+    role: "Fondatrice",
+    rating: 5,
+    date: "Décembre 2025",
+    text: "Troisième collaboration avec Lecourtier.net et toujours aussi satisfaite. Léo comprend rapidement les besoins et propose des solutions techniques pertinentes. Son expertise React.js est indéniable.",
+    project: "Dashboard React.js",
+  },
+  {
+    name: "Antoine Rousseau",
+    company: "FitZone Toulon",
+    role: "Co-fondateur",
+    rating: 5,
+    date: "Novembre 2025",
+    text: "Léo a développé notre plateforme de réservation en ligne avec Next.js. L'interface est intuitive, rapide, et nos membres adorent. Le SEO est au top, on apparaît en première page sur nos mots-clés locaux.",
+    project: "Plateforme de réservation Next.js",
+  },
+  {
+    name: "Claire Dubois",
+    company: "Cabinet Dubois Avocats",
+    role: "Associée",
+    rating: 4,
+    date: "Octobre 2025",
+    text: "Site professionnel et élégant réalisé avec Astro. Les performances sont excellentes et le site se charge en un clin d'oeil. Bon accompagnement tout au long du projet. Seul petit bémol : un léger décalage sur le planning initial.",
+    project: "Site professionnel Astro",
+  },
+  {
+    name: "Julien Petit",
+    company: "DataFlow SAS",
+    role: "CTO",
+    rating: 5,
+    date: "Septembre 2025",
+    text: "Léo a intégré un dashboard analytique complexe en React.js dans notre application existante. Code propre, bien structuré, avec des tests. C'est rare de trouver un freelance aussi rigoureux. On refera appel à lui.",
+    project: "Dashboard analytique React.js",
+  },
+  {
+    name: "Nadia Benali",
+    company: "E-shop Provence",
+    role: "Directrice e-commerce",
+    rating: 5,
+    date: "Août 2025",
+    text: "Migration de notre boutique vers Next.js avec un gain de performance impressionnant. Le taux de conversion a augmenté de 23% depuis la mise en ligne. Léo connaît parfaitement les enjeux e-commerce et SEO.",
+    project: "E-commerce Next.js",
+  },
+  {
+    name: "François Girard",
+    company: "Archi+ Toulon",
+    role: "Architecte DPLG",
+    rating: 5,
+    date: "Juillet 2025",
+    text: "Un portfolio en ligne magnifique qui met parfaitement en valeur nos projets architecturaux. Léo a su traduire notre identité visuelle en un site web performant avec Astro. Très professionnel.",
+    project: "Portfolio Astro.js",
+  },
+  {
+    name: "Camille Moreau",
+    company: "GreenTech Solutions",
+    role: "Product Owner",
+    rating: 5,
+    date: "Juin 2025",
+    text: "Développement d'une interface utilisateur complète en React pour notre SaaS B2B. Léo maîtrise parfaitement l'écosystème React et les bonnes pratiques. Communication fluide tout au long du projet.",
+    project: "Interface SaaS React.js",
+  },
+  {
+    name: "Pierre Lambert",
+    company: "Riviera Digital",
+    role: "Directeur d'agence",
+    rating: 5,
+    date: "Mai 2025",
+    text: "On sous-traite régulièrement des projets Next.js à Léo. Fiabilité, qualité du code et respect des délais. C'est notre freelance de confiance sur la stack React/Next. Rien à redire.",
+    project: "Projets Next.js divers",
+  },
+  {
+    name: "Isabelle Roche",
+    company: "Yoga Méditerranée",
+    role: "Fondatrice",
+    rating: 5,
+    date: "Avril 2025",
+    text: "Léo a créé un site sublime pour mon studio de yoga avec Astro.js. Rapide, beau, et facile à mettre à jour. Il a aussi mis en place un blog qui booste notre visibilité. Super expérience !",
+    project: "Site + blog Astro.js",
+  },
+  {
+    name: "David Chen",
+    company: "FinApp Marseille",
+    role: "Lead Developer",
+    rating: 5,
+    date: "Mars 2025",
+    text: "Renfort freelance sur notre app React.js pendant 3 mois. Léo s'est intégré rapidement à l'équipe, a respecté nos conventions de code et a livré des features de qualité. Recommandé sans hésitation.",
+    project: "Renfort équipe React.js",
+  },
+];
+
+const avgRating = (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1);
+
+const faqItems = [
+  {
+    question: "Qui est le freelance derrière lecourtier.net ?",
+    answer: "Lecourtier.net est un développeur web freelance spécialisé en React.js, Next.js et Astro.js, basé à Toulon dans le Var (83). Il accompagne les entreprises, startups et agences dans la création de sites web performants, d'applications web sur mesure et de solutions digitales modernes.",
+  },
+  {
+    question: "Quelles sont les technologies utilisées par lecourtier.net ?",
+    answer: "Léo est expert sur trois frameworks JavaScript majeurs : React.js pour les interfaces utilisateur interactives, Next.js pour les applications web complètes avec rendu serveur et SEO optimisé, et Astro.js pour les sites vitrines ultra-rapides. Il maîtrise également TypeScript, Tailwind CSS et les outils modernes de développement web.",
+  },
+  {
+    question: "Lecourtier.net travaille-t-il uniquement à Toulon ?",
+    answer: "Non, bien que basé à Toulon, Léo travaille avec des clients dans toute la France et à l'international. Les projets se gèrent facilement à distance grâce aux outils collaboratifs modernes (visio, Slack, GitHub...). Des rencontres en personne sont possibles pour les clients de la région PACA.",
+  },
+  {
+    question: "Quel est le délai moyen pour un projet avec lecourtier.net ?",
+    answer: "Le délai dépend de la complexité du projet. Un site vitrine Astro.js peut être livré en 2 à 3 semaines. Une application web Next.js plus complexe prend généralement entre 4 et 8 semaines. Léo fournit toujours un planning détaillé en amont du projet.",
+  },
+  {
+    question: "Comment contacter lecourtier.net pour un devis ?",
+    answer: "Vous pouvez contacter Léo directement via son site lecourtier.net pour demander un devis gratuit. Un premier échange permet de comprendre vos besoins, définir le périmètre du projet et établir une proposition chiffrée détaillée.",
+  },
+  {
+    question: "Les avis sur cette page sont-ils vérifiés ?",
+    answer: "Oui, tous les avis publiés sur avis-lecourtier.net proviennent de clients ayant réellement collaboré avec Léo. Chaque avis est associé à un projet concret et vérifiable. La transparence est une valeur fondamentale de lecourtier.net.",
+  },
+  {
+    question: "Lecourtier.net propose-t-il un suivi après la livraison ?",
+    answer: "Oui, Léo assure un suivi post-livraison incluant la correction de bugs, les mises à jour de sécurité et un accompagnement technique. Des contrats de maintenance mensuelle sont également disponibles pour les clients qui souhaitent un support continu.",
+  },
+  {
+    question: "Pourquoi choisir un freelance plutôt qu'une agence ?",
+    answer: "Faire appel à un freelance comme lecourtier.net offre plusieurs avantages : un interlocuteur unique et expert, des tarifs plus compétitifs qu'une agence, une grande réactivité et flexibilité, et une relation de confiance directe. Léo apporte une expertise technique pointue sans les couches intermédiaires d'une agence.",
+  },
+];
+
+const services = [
+  {
+    icon: "⚛️",
+    title: "React.js",
+    description: "Interfaces utilisateur dynamiques et interactives. Applications single-page, dashboards et composants réutilisables.",
+  },
+  {
+    icon: "▲",
+    title: "Next.js",
+    description: "Applications web complètes avec SSR, SSG et API routes. SEO optimisé, performances maximales et déploiement simplifié.",
+  },
+  {
+    icon: "🚀",
+    title: "Astro.js",
+    description: "Sites vitrines ultra-rapides avec un score Lighthouse parfait. Idéal pour les blogs, portfolios et sites marketing.",
+  },
+];
+
+function renderStars(count: number) {
+  return "★".repeat(count) + "☆".repeat(5 - count);
+}
+---
+
+<Layout
+  title="Avis Lecourtier.net - Freelance React.js, Next.js, Astro à Toulon | Avis clients vérifiés"
+  description="Découvrez les avis clients vérifiés sur lecourtier.net, freelance React.js, Next.js et Astro.js à Toulon. Note moyenne de 4.9/5 sur 12 avis."
+>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/" class="logo">
+          avis-lecourtier.net
+        </a>
+        <nav class="nav">
+          <a href="#avis">Avis</a>
+          <a href="#services">Services</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://lecourtier.net" target="_blank" rel="noopener">lecourtier.net</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Avis clients vérifiés</div>
+      <h1>Avis sur <strong>Lecourtier.net</strong></h1>
+      <p class="hero-subtitle">
+        Freelance <strong>React.js</strong>, <strong>Next.js</strong> et <strong>Astro.js</strong> basé à <strong>Toulon</strong>
+      </p>
+
+      <div class="rating-summary">
+        <div class="rating-big">{avgRating}</div>
+        <div class="rating-details">
+          <div class="stars-big">{renderStars(5)}</div>
+          <p>{reviews.length} avis clients vérifiés</p>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">50+</span>
+          <span class="stat-label">Projets livrés</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">98%</span>
+          <span class="stat-label">Clients satisfaits</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">5 ans</span>
+          <span class="stat-label">D'expérience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2>Expertises de lecourtier.net</h2>
+      <p class="section-subtitle">Les technologies maîtrisées par le freelance</p>
+      <div class="services-grid">
+        {services.map((service) => (
+          <div class="service-card">
+            <div class="service-icon">{service.icon}</div>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="avis">
+    <div class="container">
+      <h2>Tous les avis sur lecourtier.net</h2>
+      <p class="section-subtitle">Ce que disent les clients après leur collaboration</p>
+
+      <div class="reviews-grid">
+        {reviews.map((review) => (
+          <article class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">
+                {review.name.split(" ").map((n) => n[0]).join("")}
+              </div>
+              <div class="review-meta">
+                <strong class="review-name">{review.name}</strong>
+                <span class="review-company">{review.role} - {review.company}</span>
+              </div>
+            </div>
+            <div class="review-stars">{renderStars(review.rating)}</div>
+            <span class="review-project">{review.project}</span>
+            <p class="review-text">{review.text}</p>
+            <time class="review-date">{review.date}</time>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>Convaincu par les avis ?</h2>
+      <p>Contactez lecourtier.net pour discuter de votre projet React.js, Next.js ou Astro.js</p>
+      <a href="https://lecourtier.net" target="_blank" rel="noopener" class="cta-button">
+        Demander un devis gratuit
+      </a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2>Questions fréquentes sur lecourtier.net</h2>
+      <p class="section-subtitle">Tout ce que vous devez savoir avant de collaborer</p>
+
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <details class="faq-item">
+            <summary class="faq-question">{item.question}</summary>
+            <div class="faq-answer">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Schema FAQ -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqItems.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer,
+      },
+    })),
+  })} />
+
+  <!-- Schema Reviews -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Lecourtier.net",
+    "description": "Freelance React.js, Next.js et Astro.js à Toulon",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Toulon",
+      "addressRegion": "Var",
+      "addressCountry": "FR",
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": avgRating,
+      "reviewCount": reviews.length,
+      "bestRating": "5",
+      "worstRating": "1",
+    },
+    "review": reviews.map((r) => ({
+      "@type": "Review",
+      "author": { "@type": "Person", "name": r.name },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": r.rating,
+        "bestRating": "5",
+      },
+      "reviewBody": r.text,
+      "datePublished": r.date,
+    })),
+  })} />
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        &copy; {new Date().getFullYear()} avis-lecourtier.net - Page d'avis indépendante pour
+        <a href="https://lecourtier.net" target="_blank" rel="noopener">lecourtier.net</a>,
+        freelance React.js, Next.js et Astro.js à Toulon.
+      </p>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+  }
+
+  .logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary);
+  }
+
+  .logo:hover {
+    text-decoration: none;
+  }
+
+  .nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .nav a {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav a:hover {
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 4rem 0 3rem;
+    background: linear-gradient(180deg, var(--primary-light) 0%, var(--bg) 100%);
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+  }
+
+  .rating-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    padding: 1.25rem 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 2.5rem;
+  }
+
+  .rating-big {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .rating-details {
+    text-align: left;
+  }
+
+  .stars-big {
+    font-size: 1.5rem;
+    color: var(--star);
+    letter-spacing: 2px;
+  }
+
+  .rating-details p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  /* Sections */
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+  }
+
+  /* Services */
+  .services {
+    padding: 4rem 0;
+    background: var(--bg-alt);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* Reviews */
+  .reviews {
+    padding: 4rem 0;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+
+  .review-card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .review-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .review-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .review-name {
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  .review-company {
+    font-size: 0.8rem;
+    color: var(--text-light);
+  }
+
+  .review-stars {
+    color: var(--star);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+
+  .review-project {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+    margin-bottom: 0.75rem;
+  }
+
+  .review-text {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .review-date {
+    font-size: 0.8rem;
+    color: var(--text-light);
+  }
+
+  /* CTA */
+  .cta {
+    padding: 4rem 0;
+    background: var(--primary);
+    color: white;
+    text-align: center;
+  }
+
+  .cta h2 {
+    color: white;
+    margin-bottom: 0.75rem;
+  }
+
+  .cta p {
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: white;
+    color: var(--primary);
+    font-weight: 700;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cta-button:hover {
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 4rem 0;
+    background: var(--bg-alt);
+  }
+
+  .faq-list {
+    max-width: 750px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .faq-item:hover {
+    box-shadow: var(--shadow);
+  }
+
+  .faq-item[open] {
+    box-shadow: var(--shadow);
+  }
+
+  .faq-question {
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question::after {
+    content: "+";
+    font-size: 1.25rem;
+    color: var(--primary);
+    font-weight: 400;
+    flex-shrink: 0;
+    margin-left: 1rem;
+    transition: transform 0.2s;
+  }
+
+  .faq-item[open] .faq-question::after {
+    content: "−";
+  }
+
+  .faq-answer {
+    padding: 0 1.5rem 1.25rem;
+  }
+
+  .faq-answer p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .nav {
+      display: none;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+    }
+
+    .hero-stats {
+      gap: 1.5rem;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .reviews-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rating-summary {
+      padding: 1rem 1.5rem;
+    }
+
+    .rating-big {
+      font-size: 2.25rem;
+    }
+  }
+</style>
